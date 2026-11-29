@@ -1,37 +1,24 @@
 package com.game.spaceshooter.application.core;
 
-import com.game.spaceshooter.application.port.AudioService;
+import com.game.spaceshooter.application.port.FrameRenderer;
+import com.game.spaceshooter.application.port.FrameUpdater;
 import com.game.spaceshooter.infrastructure.config.GameConfig;
-import com.game.spaceshooter.presentation.state.DefaultStateFactory;
-import com.game.spaceshooter.presentation.state.StateManager;
-import com.game.spaceshooter.presentation.ui.GamePanel;
-import com.game.spaceshooter.presentation.ui.GameWindow;
 
 import java.util.Objects;
 
 public class GameEngine implements Runnable{
     private volatile boolean running = true;
-    private final AudioService audio;
-    private GamePanel gamePanel;
-    private Thread gameThread;
-    private StateManager stateManager;
+    private final FrameUpdater updater;
+    private final FrameRenderer renderer;
+    private final Thread gameThread;
 
-
-    public GameEngine(AudioService audio) {
-        this.audio = Objects.requireNonNull(audio, "audio is required");
-        initClasses();
-        startGameThread();
-    }
-
-    private void initClasses() {
-        gamePanel = new GamePanel(this);
-        stateManager = new StateManager(new DefaultStateFactory(this, audio));
-        new GameWindow(gamePanel);
-        gamePanel.initWindow();
-    }
-
-    private void startGameThread() {
+    public GameEngine(FrameUpdater updater, FrameRenderer renderer) {
+        this.updater = Objects.requireNonNull(updater, "updater is required");
+        this.renderer = Objects.requireNonNull(renderer, "renderer is required");
         gameThread = new Thread(this, "shooting-game-loop");
+    }
+
+    public void start() {
         gameThread.start();
     }
 
@@ -50,12 +37,12 @@ public class GameEngine implements Runnable{
                 deltaU += elapsed / timePerUpdate;
                 lastTime = currentTime;
                 if (deltaU >= 1) {
-                    stateManager.update(timePerUpdate / 1_000_000_000.0);
+                    updater.update(timePerUpdate / 1_000_000_000.0);
                     deltaU--;
                 }
                 if (!running || Thread.currentThread().isInterrupted()) break;
                 if (deltaF >= 1) {
-                    gamePanel.repaint();
+                    renderer.requestRender();
                     deltaF--;
                 }
                 if (deltaF < 1 && deltaU < 1) {
@@ -74,14 +61,6 @@ public class GameEngine implements Runnable{
 
     public void stop() {
         running = false;
-        if (gameThread != null) gameThread.interrupt();
-    }
-
-    public StateManager getStateManager() {
-        return stateManager;
-    }
-
-    public GamePanel getGamePanel() {
-        return this.gamePanel;
+        gameThread.interrupt();
     }
 }

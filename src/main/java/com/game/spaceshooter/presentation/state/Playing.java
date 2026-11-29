@@ -1,6 +1,5 @@
 package com.game.spaceshooter.presentation.state;
 
-import com.game.spaceshooter.application.core.GameEngine;
 import com.game.spaceshooter.application.core.GameplaySession;
 import com.game.spaceshooter.application.manager.EffectManager;
 import com.game.spaceshooter.application.model.Camera;
@@ -16,6 +15,7 @@ import com.game.spaceshooter.presentation.render.GameplayRenderer;
 import java.awt.Graphics2D;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
+import java.util.Objects;
 
 public class Playing implements State {
     private final StateManager states;
@@ -26,11 +26,12 @@ public class Playing implements State {
     private final GameplayRenderer renderer;
     private final Vector2D mousePosition = new Vector2D(0, 0);
 
-    public Playing(GameEngine engine, StateManager states, GameFlowController actions, AudioService audio) {
+    public Playing(KeyBoardInputs keyboard, MouseInputs mouse, StateManager states,
+                   GameFlowController actions, AudioService audio) {
         this.states = states;
         this.actions = actions;
-        keyboard = engine.getGamePanel().getKeyboardInputs();
-        mouse = engine.getGamePanel().getMouseInputs();
+        this.keyboard = Objects.requireNonNull(keyboard, "keyboard is required");
+        this.mouse = Objects.requireNonNull(mouse, "mouse is required");
         PoolManager pool = new PoolManager();
         Camera camera = new Camera();
         EffectManager effects = new EffectManager(pool);

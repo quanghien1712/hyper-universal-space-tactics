@@ -1,6 +1,5 @@
 package com.game.spaceshooter.presentation.state;
 
-import com.game.spaceshooter.application.core.GameEngine;
 import com.game.spaceshooter.infrastructure.config.GameConfig;
 import com.game.spaceshooter.infrastructure.config.UIConfig;
 import com.game.spaceshooter.infrastructure.utils.FontLoader;
@@ -12,6 +11,7 @@ import com.game.spaceshooter.presentation.ui.Slider;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.util.Objects;
 
 public class PausedOverlay implements State {
     private int bgPosX, bgPosY;
@@ -25,8 +25,8 @@ public class PausedOverlay implements State {
     private Slider sfxSlider;
     private final MouseInputs mouseInputs;
 
-    public PausedOverlay(GameEngine gameEngine, GameFlowController actions) {
-        this.mouseInputs = gameEngine.getGamePanel().getMouseInputs();
+    public PausedOverlay(MouseInputs mouseInputs, GameFlowController actions) {
+        this.mouseInputs = Objects.requireNonNull(mouseInputs, "mouseInputs is required");
         this.actions = actions;
         initBackground();
         initButton();

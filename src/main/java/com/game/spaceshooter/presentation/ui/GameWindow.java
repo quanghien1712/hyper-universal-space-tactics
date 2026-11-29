@@ -3,12 +3,15 @@ package com.game.spaceshooter.presentation.ui;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowFocusListener;
 import java.awt.event.WindowAdapter;
+import java.util.Objects;
 import javax.swing.JFrame;
 
 public class GameWindow {
     private JFrame window;
 
-    public GameWindow(GamePanel gamePanel) {
+    public GameWindow(GamePanel gamePanel, Runnable stopGameLoop) {
+        Objects.requireNonNull(gamePanel, "gamePanel is required");
+        Objects.requireNonNull(stopGameLoop, "stopGameLoop is required");
         window = new JFrame();
 
         window.setTitle("Hyper Universal Space Tactics");
@@ -21,7 +24,7 @@ public class GameWindow {
         window.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent event) {
-                gamePanel.stopGameLoop();
+                stopGameLoop.run();
             }
         });
         window.setVisible(true);

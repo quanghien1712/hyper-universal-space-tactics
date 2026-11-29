@@ -1,6 +1,5 @@
 package com.game.spaceshooter.presentation.state;
 
-import com.game.spaceshooter.application.core.GameEngine;
 import com.game.spaceshooter.infrastructure.config.GameConfig;
 import com.game.spaceshooter.infrastructure.config.UIConfig;
 import com.game.spaceshooter.infrastructure.utils.ImageLoader;
@@ -13,6 +12,7 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -28,10 +28,10 @@ public class Menu implements State {
     private static final Logger LOGGER = Logger.getLogger(Menu.class.getName());
 
 
-    public Menu(GameEngine gameEngine, GameFlowController actions) {
+    public Menu(MouseInputs mouseInputs, GameFlowController actions) {
+        this.mouseInputs = Objects.requireNonNull(mouseInputs, "mouseInputs is required");
         actions.playMenuMusic();
         this.actions = actions;
-        mouseInputs = gameEngine.getGamePanel().getMouseInputs();
         background = ImageLoader.loadImage("/background/MenuBackground.png");
         initButton();
     }

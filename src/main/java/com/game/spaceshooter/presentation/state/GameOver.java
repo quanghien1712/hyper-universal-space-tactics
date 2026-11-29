@@ -1,6 +1,5 @@
 package com.game.spaceshooter.presentation.state;
 
-import com.game.spaceshooter.application.core.GameEngine;
 import com.game.spaceshooter.infrastructure.config.GameConfig;
 import com.game.spaceshooter.infrastructure.config.UIConfig;
 import com.game.spaceshooter.infrastructure.utils.FontLoader;
@@ -14,6 +13,7 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.Objects;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -30,8 +30,8 @@ public class GameOver implements State {
     private final MouseInputs mouseInputs;
     private static final Logger LOGGER = Logger.getLogger(GameOver.class.getName());
 
-    public GameOver(GameEngine gameEngine, GameFlowController actions, StateManager stateManager) {
-        this.mouseInputs = gameEngine.getGamePanel().getMouseInputs();
+    public GameOver(MouseInputs mouseInputs, GameFlowController actions, StateManager stateManager) {
+        this.mouseInputs = Objects.requireNonNull(mouseInputs, "mouseInputs is required");
         this.actions = actions;
         this.stateManager = stateManager;
         initBackground();

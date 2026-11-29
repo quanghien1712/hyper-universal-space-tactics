@@ -1,23 +1,23 @@
 package com.game.spaceshooter.presentation.ui;
 
-import com.game.spaceshooter.application.core.GameEngine;
 import com.game.spaceshooter.infrastructure.config.GameConfig;
 import com.game.spaceshooter.presentation.input.KeyBoardInputs;
 import com.game.spaceshooter.presentation.input.MouseInputs;
+import com.game.spaceshooter.presentation.state.StateManager;
 
 import java.awt.*;
+import java.util.Objects;
 import javax.swing.JPanel;
 
 public class GamePanel extends JPanel {
-    private MouseInputs mouseInputs;
-    private KeyBoardInputs keyboardInputs;
-    private GameEngine gameEngine;
+    private final KeyBoardInputs keyboardInputs;
+    private final StateManager stateManager;
 
-    public GamePanel(GameEngine gameEngine) {
-        this.gameEngine = gameEngine;
+    public GamePanel(StateManager stateManager, KeyBoardInputs keyboardInputs, MouseInputs mouseInputs) {
+        this.stateManager = Objects.requireNonNull(stateManager, "stateManager is required");
+        this.keyboardInputs = Objects.requireNonNull(keyboardInputs, "keyboardInputs is required");
+        Objects.requireNonNull(mouseInputs, "mouseInputs is required");
         setDefaultPanel();
-        mouseInputs = new MouseInputs();
-        keyboardInputs = new KeyBoardInputs();
         addKeyListener(keyboardInputs);
         addMouseListener(mouseInputs);
         addMouseMotionListener(mouseInputs);
@@ -32,28 +32,14 @@ public class GamePanel extends JPanel {
         setDoubleBuffered(true);
     }
 
+    @Override
     public void paintComponent(Graphics g) {
         Graphics2D g2D = (Graphics2D) g;
         super.paintComponent(g2D);
-        if (gameEngine.getStateManager() != null) {
-            gameEngine.getStateManager().render(g2D);
-        }
+        stateManager.render(g2D);
     }
 
     public void windowFocusLost() {
         keyboardInputs.clearKeyPressed();
     }
-
-    public void stopGameLoop() {
-        gameEngine.stop();
-    }
-
-    public MouseInputs getMouseInputs() {
-        return mouseInputs;
-    }
-
-    public KeyBoardInputs getKeyboardInputs() {
-        return keyboardInputs;
-    }
-
 }
