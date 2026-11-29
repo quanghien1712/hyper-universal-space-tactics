@@ -1,5 +1,7 @@
 package com.game.spaceshooter.infrastructure.pool;
 
+import com.game.spaceshooter.domain.port.Poolable;
+
 import java.util.ArrayDeque;
 import java.util.Queue;
 import java.util.function.Supplier;

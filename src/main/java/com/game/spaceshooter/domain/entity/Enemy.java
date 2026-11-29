@@ -1,9 +1,9 @@
 package com.game.spaceshooter.domain.entity;
 
+import com.game.spaceshooter.domain.port.Poolable;
 import com.game.spaceshooter.domain.projectiles.Projectile;
 import com.game.spaceshooter.domain.weapon.Weapon;
 import com.game.spaceshooter.infrastructure.config.EnemyConfig;
-import com.game.spaceshooter.infrastructure.pool.Poolable;
 import com.game.spaceshooter.infrastructure.utils.Vector2D;
 
 import java.util.Objects;

@@ -2,7 +2,7 @@ package com.game.spaceshooter.domain.projectiles;
 
 import com.game.spaceshooter.domain.entity.Damageable;
 import com.game.spaceshooter.domain.entity.DynamicEntity;
-import com.game.spaceshooter.infrastructure.pool.Poolable;
+import com.game.spaceshooter.domain.port.Poolable;
 
 import java.awt.*;
 

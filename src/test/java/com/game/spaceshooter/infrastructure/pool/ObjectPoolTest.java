@@ -1,5 +1,6 @@
 package com.game.spaceshooter.infrastructure.pool;
 
+import com.game.spaceshooter.domain.port.Poolable;
 import org.junit.jupiter.api.Test;
 
 import java.util.Collections;

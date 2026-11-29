@@ -1,6 +1,6 @@
 package com.game.spaceshooter.domain.effect;
 
-import com.game.spaceshooter.infrastructure.pool.Poolable;
+import com.game.spaceshooter.domain.port.Poolable;
 import com.game.spaceshooter.infrastructure.utils.Vector2D;
 
 public abstract class Effect implements Poolable {
