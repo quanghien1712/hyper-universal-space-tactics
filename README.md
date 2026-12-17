@@ -1,6 +1,6 @@
 # 🚀 Hyper Universal Space Tactics
 
-**Hyper Universal Space Tactics (HUST)** là game bắn phi thuyền 2D góc nhìn từ trên xuống, được viết bằng Java Swing. Đây là bài tập lớn môn Lập trình hướng đối tượng của Nhóm 2, tập trung vào kiến trúc phân tầng, các mẫu thiết kế và vòng lặp game thời gian thực.
+**Hyper Universal Space Tactics (HUST)** là game bắn phi thuyền 2D góc nhìn từ trên xuống, được viết bằng Java Swing. Đây là bài tập lớn môn Lập trình hướng đối tượng của Nhóm 36, tập trung vào kiến trúc phân tầng, các mẫu thiết kế và vòng lặp game thời gian thực.
 
 ---
 
